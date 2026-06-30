@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wasiliana - Feneli Sanitarium</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-color: #004D40; /* Dark Teal */
+            --secondary-color: #00796B;
+            --accent-color: #D32F2F; /* Red */
+            --gold-color: #FFD700;
+            --white: #ffffff;
+            --gray-light: #f4f7f6;
+            --dark-text: #1a1a1a;
+            --light-text: #666;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; color: var(--dark-text); line-height: 1.6; background-color: var(--white); }
+        h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-color); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- HEADER --- */
+        header { background-color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 90px; }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 60px; width: auto; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; font-size: 0.9rem; text-transform: uppercase; color: var(--dark-text); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--accent-color); transition: 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-color); }
+
+        /* --- PAGE BANNER --- */
+        .page-banner {
+            background: linear-gradient(rgba(0, 77, 64, 0.9), rgba(0, 77, 64, 0.8)), url('https://picsum.photos/seed/contactus/1920/600.jpg') no-repeat center center/cover;
+            padding: 140px 0 80px; 
+            text-align: center;
+            color: var(--white);
+        }
+        .page-banner h1 { font-size: 3rem; margin-bottom: 10px; color: var(--white); }
+
+        /* --- CONTACT WRAPPER --- */
+        .contact-wrapper { padding: 80px 0; background-color: var(--white); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        
+        .contact-info-box h2 { font-size: 2rem; margin-bottom: 30px; border-bottom: 3px solid var(--accent-color); display: inline-block; padding-bottom: 5px; }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: var(--gray-light);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-top: 5px;
+        }
+        .info-content h4 { color: var(--dark-text); margin-bottom: 5px; font-size: 1.1rem; }
+        .info-content p, .info-content a { color: var(--light-text); font-size: 1rem; }
+        .info-content a:hover { color: var(--accent-color); }
+
+        /* Contact Form Styling */
+        .contact-form-box {
+            background: var(--white);
+            padding: 30px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--primary-color); }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary-color); box-shadow: 0 0 5px rgba(0, 77, 64, 0.1); }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background-color: var(--secondary-color); }
+
+        /* --- FAQ SECTION --- */
+        .faq-section { padding: 60px 0 80px; background-color: var(--gray-light); }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.2rem; }
+
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            outline: none;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Oswald', sans-serif;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+        .faq-question:hover { background-color: #f0f0f0; }
+        .faq-question i { transition: transform 0.3s; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 20px;
+        }
+        .faq-answer p { padding-bottom: 20px; color: var(--light-text); }
+        .faq-item.active .faq-answer { max-height: 200px; }
+
+        /* --- FOOTER --- */
+        footer { background-color: #1a1a1a; color: #888; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; border-bottom: 2px solid var(--secondary-color); display: inline-block; padding-bottom: 10px; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #ccc; }
+        .footer-links a:hover { color: var(--white); padding-left: 5px; }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; }
+
+        /* --- WHATSAPP --- */
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background-color: #25d366; color: #FFF; border-radius: 50%; text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .whatsapp-float:hover { background-color: #128C7E; transform: scale(1.1); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 90px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .page-banner h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="logo.png" alt="Feneli Sanitarium Clinic Logo" class="logo-img">
+            </div>
+            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="product.html">Product</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Wasiliana Nasi</h1>
+            <p>Tunaacha milango yetu wazi kwa ajili yako. Tujulishe utatupata</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-wrapper">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- Contact Info (Left) -->
+                <div class="contact-info-box">
+                    <h2>Maelezo ya Mawasiliano</h2>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="info-content">
+                            <h4>Anwani</h4>
+                            <p>SLP 62, Babati Manyara, Tanzania.<br>Mtaa wa Atand ya zamani.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div class="info-content">
+                            <h4>Simu</h4>
+                            <p><a href="tel:0752306001">0752306001</a></p>
+                            <p><a href="tel:0657614272">0657614272</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div class="info-content">
+                            <h4>Barua Pepe</h4>
+                            <p><a href="mailto:simonikulubi@gmail.com">simonikulubi@gmail.com</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (Right) -->
+                <div class="contact-form-box">
+                    <h3 style="margin-bottom: 20px;">Tuma Ujumbe</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>Jina Lako</label>
+                            <input type="text" placeholder="Weka jina lako kamili">
+                        </div>
+                        <div class="form-group">
+                            <label>Barua Pepe</label>
+                            <input type="email" placeholder="Weka barua pepe yako">
+                        </div>
+                        <div class="form-group">
+                            <label>Namba ya Simu</label>
+                            <input type="tel" placeholder="Weka namba yako">
+                        </div>
+                        <div class="form-group">
+                            <label>Ujumbe</label>
+                            <textarea rows="5" placeholder="Andika ujumbe wako hapa..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Tuma Ujumbe</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (Updated) -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Maswali Yanayoulizwa Mara nyingi (FAQ)</h2>
+                <p>Pata majibu kwa maswali ya kawaida kuhusu Feneli Sanitarium Clinic</p>
+            </div>
+
+            <div class="faq-container">
+                
+                <!-- Swali 1 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Je, huduma za Ushauri zenu ni bure?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ndiyo. Tunatoa ushauri wa kiafya kwa wagonjwa wote kabisa bila malipo. Ushauri huu unahusisha ushauri wa lishe, maisha ya afya na jinsi ya kutumia dawa zetu. Karibu popote ulipo uulize lolote.</p>
+                    </div>
+                </div>
+
+                <!-- Swali 2 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Je, mnatoa huduma nyumbani (Home Services)?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ndiyo. Tunatoa huduma za nyumbani kwa wagonjwa wasioweza kufika kliniki kwa sababu za afya au umbali. Unaweza kupigia namba zetu za simu (0752306001 au 0657614272) kupanga ratiba na daktari atakuja kwako.</p>
+                    </div>
+                </div>
+
+                <!-- Swali 3 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Dawa zenu zina madhara ya kemikali?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Hapana. Dawa zenu hutengenezwa kutokana na mimea asili (Herbal Medicine). Hazina madhara ya kemikali na ni salama kutumia kwa mujibu wa maagizo ya daktari. Hata hivyo, tunapenda wagonjwa wakutumia kwa mujibu wa kipimo.</p>
+                    </div>
+                </div>
+
+                <!-- Swali 4 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Ninaweza kulipia lini (Methods of Payment)?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Unaweza kulipa kwa kutumia pesa taslimu (Cash), M-Pesa, Tigo Pesa, au Benki. Malipo yanafanywa baada ya kupata huduma isipokuwa imekubalianwa kutoka kwa agizo za bidhaa.</p>
+                    </div>
+                </div>
+
+                <!-- Swali 5 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Je, mnatoa Vipimo vya mwili mzima?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ndiyo. Tunatoa huduma kamili ya Vipimo vya mwili mzima (Full Body Checkup). Hii inajumuisha vipimo vya Damu, Presha, Sukari, na VIFO (Virusi vya Ukimwi). Tunafanya hili kwa kutumia vifaa vya kisasa.</p>
+                    </div>
+                </div>
+
+                <!-- Swali 6 (Badilisho) -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Je, mazingira ya kliniki yenu ni ya usafi wa hali ya juu?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ndiyo. Tunazingatia viwango vikubwa vya usafi na usalama wa kiafya. Vifaa vyetu vinapasuliwa kila mara na daktari wetu wanaeva vazi la kitaalamu ili kuhakikisha huduma salama na bora.</p>
+                    </div>
+                </div>
+
+                <!-- Swali 7 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Saa za kazi zenu ni zipi?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Tunafanya kazi siku 7 kwa wiki. Kutoka Jumatatu hadi Jumamosi: 8:00 Asubuhi - 6:00 Mchana. Jumapili: 9:00 Asubuhi - 9:00 Mchana.</p>
+                    </div>
+                </div>
+
+                <!-- Swali 8 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Je, naweza kupata dawa bila kuja kliniki?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ndiyo. Unaweza kupata dawa zetu kwa kututumia ujumbe kupitia WhatsApp au kutupigia simu. Tutakufikishia dawa kwa wakasi walio idhinishwa mahali popote ulipo (ndani ya Babati). Tunatoa huduma ya utoaji (Delivery).</p>
+                    </div>
+                </div>
+
+                <!-- Swali 9 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Je, madaktari wenu wana leseni?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ndiyo. Wataalamu wote wa afya wanaofanya kazi ndani ya Feneli Sanitarium Clinic wana leseni halali zinazotolewa na Baraza la wataalamu wa tiba asili Tanzania na Wizara ya afya.</p>
+                    </div>
+                </div>
+
+                <!-- Swali 10 (Badilisho) -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Je, mnatibu wagonjwa wadogo (watoto)?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ndiyo. Tunahudumia watoto pia. Tunatibu magonjwa ya kawaida ya watoto kama vile kikohozi, tumbo na maumivu. Tunatetea usalama na ustawi wa afya ya mtoto wako kwa dawa salama za asili.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Vegiso Danwa</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> SLP 62, Babati Manyara, Tanzania.</li>
+                        <li><i class="fas fa-phone"></i> 0752306001 | 0657614272</li>
+                        <li><i class="fas fa-envelope"></i> simonikulubi@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kuwentara m Dalkin</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Feneli Sanitarium</h4>
+                    <p>Kliniki inayojali afya yako na inahakikisha upona haraka kwa bei nafuu.</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Feneli Sanitarium Clinic. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/255752306001" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript for Mobile Menu & FAQ -->
+    <script>
+        // Mobile Menu Logic
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-links').classList.remove('active');
+            });
+        });
+
+        // FAQ Accordion Logic
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close others
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle current
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+
+</body>
+</html>

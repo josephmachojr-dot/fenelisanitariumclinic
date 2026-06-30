@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maduka Yetu - Feneli Sanitarium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #004D40; --secondary: #00796B; --accent: #D32F2F; --dark: #1a1a1a; --white: #fff; --gray: #f4f7f6; --light: #666; --gold: #FFC107; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; color: var(--dark); line-height: 1.6; background: var(--white); }
+        h1,h2,h3,h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 90px; }
+        .logo-img { height: 60px; width: auto; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; font-size: 0.9rem; text-transform: uppercase; color: var(--dark); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary); background: none; border: none; }
+
+        .page-banner {
+            background: linear-gradient(135deg, rgba(0,77,64,0.92), rgba(0,121,107,0.85)),
+                url('https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=1920&q=80') no-repeat center center/cover;
+            padding: 140px 0 80px; text-align: center; color: var(--white);
+        }
+        .page-banner h1 { font-size: 3rem; margin-bottom: 10px; color: var(--white); }
+        .page-banner p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        .filter-bar { background: var(--gray); padding: 20px 0; position: sticky; top: 90px; z-index: 99; border-bottom: 1px solid #e0e0e0; }
+        .filter-container { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .filter-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 8px 18px; border: 2px solid var(--secondary); background: transparent;
+            color: var(--secondary); font-family: 'Roboto', sans-serif; font-weight: 600;
+            font-size: 0.85rem; border-radius: 30px; cursor: pointer; transition: all 0.3s; text-transform: uppercase;
+        }
+        .filter-btn:hover, .filter-btn.active { background: var(--secondary); color: var(--white); }
+        .search-box {
+            display: flex; align-items: center; background: var(--white);
+            border: 2px solid #ddd; border-radius: 30px; padding: 0 15px; min-width: 250px; transition: border-color 0.3s;
+        }
+        .search-box:focus-within { border-color: var(--secondary); }
+        .search-box i { color: var(--light); margin-right: 10px; }
+        .search-box input { border: none; outline: none; padding: 10px 0; font-family: 'Roboto', sans-serif; font-size: 0.9rem; width: 100%; background: transparent; }
+        .result-count { width: 100%; text-align: center; color: var(--light); font-size: 0.9rem; margin-top: 5px; display: none; }
+        .result-count.visible { display: block; }
+
+        .products-section { padding: 40px 0 60px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; }
+        .product-card {
+            background: var(--white); border-radius: 8px; overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s;
+            display: flex; flex-direction: column; border: 1px solid #eee;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--secondary); }
+        .product-img-wrapper {
+            height: 220px; width: 100%; overflow: hidden; position: relative;
+            background: #f5f5f5;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover .product-img-wrapper img { transform: scale(1.05); }
+        .product-icon-fallback { font-size: 4rem; color: var(--secondary); opacity: 0.3; }
+        .product-details { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-cat { font-size: 0.75rem; color: var(--secondary); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; letter-spacing: 0.5px; }
+        .product-details h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--dark); line-height: 1.3; }
+        .product-details p { font-size: 0.88rem; color: var(--light); margin-bottom: 20px; line-height: 1.5; flex-grow: 1; }
+        .product-footer { display: flex; justify-content: flex-end; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 15px; margin-top: auto; }
+        .btn-buy {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 18px; background: var(--secondary); color: var(--white);
+            border-radius: 4px; font-weight: 600; font-size: 0.85rem;
+            transition: background 0.3s; border: none; cursor: pointer; font-family: 'Roboto', sans-serif;
+        }
+        .btn-buy:hover { background: var(--accent); }
+
+        .no-results { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--light); }
+        .no-results i { font-size: 3rem; margin-bottom: 15px; color: #ccc; display: block; }
+
+        .stats-section { background: linear-gradient(135deg, var(--primary), #00332b); color: var(--white); padding: 60px 0; text-align: center; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .stat-box { padding: 20px; }
+        .stat-box i { font-size: 2.5rem; color: var(--gold); margin-bottom: 10px; }
+        .stat-box h3 { font-size: 2.5rem; color: var(--white); margin-bottom: 5px; }
+        .stat-box p { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
+
+        footer { background: #1a1a1a; color: #888; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; border-bottom: 2px solid var(--secondary); display: inline-block; padding-bottom: 5px; font-size: 1.1rem; }
+        .footer-links li { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; }
+        .footer-links li i { color: var(--secondary); margin-top: 4px; min-width: 16px; }
+        .footer-links a:hover { color: var(--white); padding-left: 5px; }
+        .footer-col > p { line-height: 1.7; }
+        .social-links { display: flex; gap: 12px; margin-top: 15px; }
+        .social-links a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 1rem; transition: all 0.3s; }
+        .social-links a:hover { background: var(--secondary); color: var(--white); transform: translateY(-2px); }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.85rem; color: #777; }
+
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            background: #25d366; color: #FFF; border-radius: 50%; text-align: center;
+            font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 1000;
+            display: flex; align-items: center; justify-content: center; animation: pulse-wa 2s infinite;
+        }
+        .whatsapp-float:hover { background: #128C7E; transform: scale(1.1); animation: none; }
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        .toast {
+            position: fixed; bottom: 100px; right: 30px; background: var(--primary);
+            color: var(--white); padding: 15px 25px; border-radius: 8px; font-size: 0.9rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2); z-index: 2000;
+            transform: translateX(120%); transition: transform 0.4s ease;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .toast.show { transform: translateX(0); }
+        .toast i { color: var(--gold); }
+
+        @media (max-width: 992px) { .stats-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) {
+            .page-banner h1 { font-size: 2rem; }
+            .nav-links { display: none; position: absolute; top: 90px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); gap: 0; }
+            .nav-links.active { display: flex; }
+            .nav-links li { border-bottom: 1px solid #f0f0f0; }
+            .nav-links a { display: block; padding: 12px 0; }
+            .menu-toggle { display: block; }
+            .filter-container { flex-direction: column; align-items: stretch; }
+            .search-box { min-width: unset; }
+            .filter-buttons { justify-content: center; }
+            .stat-box h3 { font-size: 1.8rem; }
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        }
+        @media (max-width: 480px) { .product-grid { grid-template-columns: 1fr; } .stats-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="Feneli Sanitarium Logo" class="logo-img">
+        </a>
+        <button class="menu-toggle" id="mobile-menu" aria-label="Fungua menyu"><i class="fas fa-bars"></i></button>
+        <nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="product.html" class="active">Product</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="page-banner">
+    <div class="container">
+        <h1>dawa zetu</h1>
+        <p>Tuna Dawa Mbalimbali Zilizo Thibitiswa na Wataalamu wa Tiba Asili&nbsp; &nbsp;</p>
+    </div>
+</div>
+
+<div class="filter-bar">
+    <div class="container filter-container">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Zote</button>
+            <button class="filter-btn" data-filter="Tiba Asili">Tiba Asili</button>
+            <button class="filter-btn" data-filter="Syrup">Syrup</button>
+            <button class="filter-btn" data-filter="Mafuta">Mafuta</button>
+            <button class="filter-btn" data-filter="Tonic">Tonic</button>
+            <button class="filter-btn" data-filter="Juisi">Juisi</button>
+            <button class="filter-btn" data-filter="Capsule">Capsule</button>
+            <button class="filter-btn" data-filter="Lishe">Lishe</button>
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Tafuta bidhaa..." aria-label="Tafuta bidhaa">
+        </div>
+        <p class="result-count" id="result-count"></p>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PICHA YA MGANO: Arithi - Feneli Sanitarium                   -->
+<!-- KUBADILISHA: Ctrl+H kwenye Dreamweaver                       -->
+<!-- Find: https://z-cdn-media.chatglm.cn/...arthi.jpg...         -->
+<!-- Replace: URL_MPYA_YA_PICHA                                    -->
+<!-- ============================================================ -->
+<section class="products-section">
+<div class="container">
+<div class="product-grid" id="product-grid">
+
+    <!-- 01 -->
+    <div class="product-card" data-cat="Syrup">
+        <div class="product-img-wrapper">
+            <img src="https://z-cdn-media.chatglm.cn/files/e50b47dd-c021-4c6e-9135-21016fc99435.jpg?auth_key=1882118457-368d9fe393c24c4f85920b4f64f3d282-0-f23d5f7b4c3e51b4a7236d9da7ead6f4" alt="Feneli Syrup ya Kikohozi" width="400" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-flask product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>Arithi</h3>
+            <p>Ni dawa maalumu ya kutibu maumivu ya mifupa, magoti na mgongo</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Feneli Syrup ya Kikohozi')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="product-card" data-cat="Mafuta">
+        <div class="product-img-wrapper">
+            <img src="ALUGO-snapshot.png.jpg" alt="Mafuta ya Mifupa" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-bone product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>Aligo</h3>
+            <p>Inajenga na kuimarisha viungo muhimu vya mwili, ubongo mishipa ya fahamu, moyo,misuli, mifupa, inaongeza CD4, madini ya chuma, calcium, selenium zink nk. pituitary gland inatoa gout rheumatism na arthritis</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Mafuta ya Mifupa')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="canser.jpg" alt="Dawa ya Mito (Diabetes)" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-droplet product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>cancer</h3>
+            <p>Ni dawa maalumu ya kutibu saratani, na vidonda ndugu</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Mito (Diabetes)')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="detox.jpg" alt="Chai ya Tiba" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-mug-hot product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>detox</h3>
+            <p>Inatibu Magonjwa zaidi ya 20, inasafisha damu na tumbo.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Chai ya Tiba')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="product-card" data-cat="Tonic">
+        <div class="product-img-wrapper">
+            <img src="fibo.jpg" alt="Tonic ya Nguvu ya Kiume" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-bolt product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>fibo</h3>
+            <p>ni dawa ya kutibu uvimbe na kuongeza homoni mwilini.&nbsp; &nbsp; &nbsp;</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Tonic ya Nguvu ya Kiume')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="gyno.jpg" alt="Dawa ya Viungo vya Suga" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-hand-dots product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>gyno</h3>
+            <p>Ni dawa maaliumu ya kutibu mirija, mfuko wa mayai na uvimbe kwenye kizazi. Huamsha hisia za wanawake na kusafısha damu, inarekebisha mfumo wa hedhi.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Viungo vya Suga')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="product-card" data-cat="Juisi">
+        <div class="product-img-wrapper">
+            <img src="hbp.jpg" alt="Siki ya Asili ya Vitamin C" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-lemon product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>hbp</h3>
+            <p>Inatibu Misuli ya Moyo na Mishipa ya Fahamu, kuondoa Cholesterol,inatibu mishipa ya moyo na kushusha presha. Inaongeza nguvu mwilini.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Siki ya Asili ya Vitamin C')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="maisha.jpg" alt="Karanga ya Tiba ya Ushindi" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-seedling product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>maisha</h3>
+            <p>Inatibu vidonda vya tumboni na kuzuia kurudia kwa vidonda hivyo.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Karanga ya Tiba ya Ushindi')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="product-card" data-cat="Juisi">
+        <div class="product-img-wrapper">
+            <img src="mask.jpg" alt="Juisi ya Kupunguza Mafuta" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-fire product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>mask</h3>
+            <p>Ni dawa maalumu ya kutibu tezi dume, inarekebisha mifumo yote ya uzazi na kusawazisha mfumo wa mkojo na inatibu PSA ya tezi dume</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Juisi ya Kupunguza Mafuta')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="moyo.jpg" alt="Dawa ya Tumbo na Kichocho" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-bacteria product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>moyo</h3>
+            <p>inatibu mishipa, misuli na umeme wa moyo.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Tumbo na Kichocho')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="product-card" data-cat="Mafuta">
+        <div class="product-img-wrapper">
+            <img src="myoma.jpg" alt="Mafuta ya Kupumua (Asthma)" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-wind product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>myoma</h3>
+            <p>Ni dawa maalum ya kuondoa uvimbe, kutibu Fungus, kuongeza bormon, kuongeza vitamin B6, B12, kutibu Cancer</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Mafuta ya Kupumua (Asthma)')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="product-card" data-cat="Capsule">
+        <div class="product-img-wrapper">
+            <img src="njima.jpg" alt="Capsule ya Feneli Gold" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-capsules product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>njima</h3>
+            <p>Ni dawa maalumu ya kutibu magonjwa mengi na kuondoa sumu mwilini.&nbsp;</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Capsule ya Feneli Gold')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="pumu.jpg" alt="Dawa ya Kisonono" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-shield-virus product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>pumu</h3>
+            <p>Tiba ya asili kwa magonjwa ya pumu na aleji.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Kisonono')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="product-card" data-cat="Tonic">
+        <div class="product-img-wrapper">
+            <img src="safisha.jpg" alt="Tiba ya Moyo na Mishipa" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-heart-pulse product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+          <h3>safisha</h3>
+            <p>dawa ya Kusafisha na&nbsp; kuondoa Sumu Mwilini.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Tiba ya Moyo na Mishipa')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="Mouth wash.jpg" alt="Dawa ya Kusafisha Mwili" width="962" height="801" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-recycle product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>special for mouth</h3>
+            <p>Ni dawa maalumu kwaajili ya Jino linalo uma, fizi kutoa Damu Kusafisha Mdomo, kuondoa harufu mbaya Kinywani na kutibu vidinda mdomoni.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Kusafisha Mwili')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="Screenshot 2026-06-18 113544.png" alt="Maji ya Chai ya Kujisafisha" width="832" height="613" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-glass-water product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>allergy</h3>
+            <p>Ni dawa ya kutibu Allergy kwenye mwili Inaondoa maumivu, inatibu pumu, mafua, vidonda kwenye mapafu, cancer ya mapafu.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Maji ya Chai ya Kujisafisha')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="product-card" data-cat="Tonic">
+        <div class="product-img-wrapper">
+            <img src="Screenshot 2026-06-18 113630.png" alt="Dawa ya Mshtuko wa Nerves" width="952" height="589" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-brain product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>amoeba</h3>
+            <p>Inatibu Amebiasis na kuzuia kuharisha. Inaua maumivu makali ya tumbo.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Mshtuko wa Nerves')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 18 -->
+    <div class="product-card" data-cat="Mafuta">
+        <div class="product-img-wrapper">
+            <img src="Screenshot 2026-06-18 113658.png" alt="Mafuta ya Kichwa na Nywele" width="1010" height="575" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-spray-can-sparkles product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>bawasili</h3>
+            <p>Inatibu na kuyeyusha uvimbe kwenye haja kubwa. Inaondoa muwasho na kulainisha choo.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Mafuta ya Kichwa na Nywele')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 19 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="Screenshot 2026-06-18 113716.png" alt="Dawa ya Figga (Fibroids)" width="1013" height="560" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-ribbon product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>blood prefector&nbsp;</h3>
+            <p>Ni dawa ambayo inaosha uchafu kwenye damu, ngozi, inatibu fungus, UTI, magonjwa ya zinaa, upele, mapunye, kuimarisha misul .</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Figga (Fibroids)')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 20 -->
+    <div class="product-card" data-cat="Tonic">
+        <div class="product-img-wrapper">
+            <img src="Screenshot 2026-06-18 113743.png" alt="Tonic ya Damu (Anemia)" width="735" height="538" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-droplet product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>dawa ya ngiri</h3>
+            <p>Ni dawa maalum ya kutibu mshipa wa ngiri, Ngiri maji, tezi dume na kuimarisha mbegu za kiume. Inatibu mishipa ya kiuno na mgongo.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Tonic ya Damu (Anemia)')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 21 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="sukari.jpg" alt="Dawa za Wazee na Maumivu" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-person-cane product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>sukari</h3>
+            <p>Ni dawa ya kusawazisha na kushusha sukari kwenye damu na mkojo inajenga seli za kongosho upya na kufanya mwili kuwa na nguvu inapunguza jasho na kukojoa mara kwa mara. inashusha sukari na kuondoa cholestrol</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa za Wazee na Maumivu')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 22 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+            <img src="Screenshot 2026-06-18 113840.png" alt="Vitamini C Asili" width="984" height="592" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-apple-whole product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>rengu</h3>
+            <p>Ni dawa Maalum ya kukuza na kunenepesha uume na kuongeza hamu ya tendo la ndoa.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Vitamini C Asili')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 23 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="Screenshot 2026-06-18 113950.png" alt="Dawa ya Ng'we (Malaria)" width="914" height="589" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-mosquito product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>rosemary</h3>
+            <p>Ni dawa maalumu inayoondoa uvimbe, inaongeza kumbukumbu inaongeza damu, inapunguza maumivu, inakuza nywele, inaongeza madini na vitamini.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Ng\'we (Malaria)')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 24 -->
+    <div class="product-card" data-cat="Mafuta">
+        <div class="product-img-wrapper">
+            <img src="Screenshot 2026-06-18 114039.png" alt="Mafuta ya Mwili (Body Oil)" width="796" height="619" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-pump-soap product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>tracking</h3>
+            <p>Ni dawa maalum ya kutibu UTI sugu, fungus na magonjwa ya zinaa. Inaimarisha misuli na kujenga hisia za tendo la ndoa na kutoa uchafu kwenye damu.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Mafuta ya Mwili (Body Oil)')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 25 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="vital.jpg" alt="Dawa ya Vidonda vya Tumboni" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-band-aid product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>vitali</h3>
+            <p>Inatubu PID kwa wanawake, muwasho kwenye sehemu za siri na harufu mbaya ukeni</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Vidonda vya Tumboni')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 26 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="typhod.jpg" alt="Dawa ya Ngozi na Vipele" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-hand-sparkles product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>typhoid</h3>
+            <p>ni dawa maalumu kwa ajili ya kutibu homa ya tumbo (Typhoid)</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Ngozi na Vipele')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 27 -->
+    <div class="product-card" data-cat="Tiba Asili">
+        <div class="product-img-wrapper">
+            <img src="ulmac.jpg" alt="Maji ya Matibabu ya Ndani" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-bottle-water product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">Tiba Asili</span>
+            <h3>ulmac</h3>
+            <p>Inakausha vidonda vya tumbo na kuua bacteria, fungus na kutibu cancer, inajenga fiber tumboni na kuondoa gesi na kuua maumivu</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Maji ya Matibabu ya Ndani')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+    <!-- 28 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+            <img src="uvimbe.jpg" alt="Dawa ya Lishe kwa Watoto" width="300" height="300" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>uvimbe</h3>
+            <p>Ni dawa maalum ya kutibu uvimb  mwilini</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+	<!-- 29 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+          <img src="Screenshot 2026-06-22 162820.png" alt="Dawa ya Lishe kwa Watoto" width="963" height="963" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>Chango la watoto wachanga</h3>
+            <p>dawa Maalumu ya Kutibu chango kwa watoto wachanga</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+	<!-- 30 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+          <img src="Screenshot 2026-06-22 163224.png" alt="Dawa ya Lishe kwa Watoto" width="835" height="748" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>Dawaya kilimi</h3>
+            <p>dawa Maalumu ya kuondoa kilimi bila upasuaji.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+	<!-- 31 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+          <img src="Screenshot 2026-06-22 163954.png" alt="Dawa ya Lishe kwa Watoto" width="710" height="636" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+          <h3>Meno ya Plastiki</h3>
+            <p>dawa Maalumu ya kuondoa meno ya plastiki kwa watoto.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+	<!-- 32 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+          <img src="Screenshot 2026-06-22 164239.png" alt="Dawa ya Lishe kwa Watoto" width="872" height="630" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+          <h3>Kubana uke</h3>
+            <p>dawa Maalumu ya kuondoa Harufu mbaya ukeni na kubana uke</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+	<!-- 33 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+          <img src="Screenshot 2026-06-22 192920.png" alt="Dawa ya Lishe kwa Watoto" width="741" height="536" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>Dawa ya Kifafa</h3>
+            <p>dawa Maalumu ya kutibu kifafa</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+	<!-- 34 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+          <img src="Screenshot 2026-06-22 201941.png" alt="Dawa ya Lishe kwa Watoto" width="1016" height="750" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+          <h3>seena</h3>
+            <p>Ni dawa maalumu kwaajili ya kutibu mapafu ambayo yana ukungu</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+<!-- 35 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+          <img src="Screenshot 2026-06-22 201903.png" alt="Dawa ya Lishe kwa Watoto" width="698" height="510" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>Power</h3>
+            <p>dawa Maalumu ya kutibu nguvu za kiume</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+	<!-- 36 -->
+    <div class="product-card" data-cat="Lishe">
+        <div class="product-img-wrapper">
+          <img src="Screenshot 2026-06-22 201812.png" alt="Dawa ya Lishe kwa Watoto" width="811" height="617" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <i class="fas fa-child product-icon-fallback" style="display:none;"></i>
+        </div>
+        <div class="product-details">
+            <span class="product-cat">TIBA ASILI</span>
+            <h3>Liver</h3>
+            <p>ni dawa maalumu ya kutibu homa ya ini ( hepatitis B)
+kansa na uvimbe kwenye ini.</p>
+          <div class="product-footer"><button class="btn-buy" onclick="orderProduct('Dawa ya Lishe kwa Watoto')"><i class="fab fa-whatsapp"></i> Omba</button></div>
+        </div>
+    </div>
+
+
+</div>
+</div>
+	
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+    <div class="container stats-grid">
+        <div class="stat-box"><i class="fas fa-box-open"></i><h3 id="stat-products">0</h3><p>Aina za Bidhaa</p></div>
+        <div class="stat-box"><i class="fas fa-users"></i><h3 id="stat-clients">0</h3><p>Wateja Walionufaika</p></div>
+        <div class="stat-box"><i class="fas fa-leaf"></i><h3 id="stat-natural">0</h3><p>Mimea Asili</p></div>
+        <div class="stat-box"><i class="fas fa-shipping-fast"></i><h3>24/7</h3><p>Uwasilishaji</p></div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Mawasiliano</h4>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> SLP 62, Babati Manyara.</li>
+                    <li><i class="fas fa-phone"></i> 0752306001 | 0657614272</li>
+                    <li><i class="fas fa-envelope"></i> simonikulubi@gmail.com</li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Viungo vya Haraka</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Nyumbani</a></li>
+                    <li><a href="about.html">Kuhusu Sisi</a></li>
+                    <li><a href="product.html">Bidhaa</a></li>
+                    <li><a href="services.html">Huduma</a></li>
+                    <li><a href="blog.html">Blogu</a></li>
+                    <li><a href="contact.html">Wasiliana Nasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Feneli Sanitarium</h4>
+                <p>Kliniki inayojali afya yako kwa kutumia tiba za asili na kisayansi.</p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2025 Feneli Sanitarium Clinic. Haki Zote Zimehifadhiwa.</div>
+    </div>
+</footer>
+
+<a href="https://wa.me/255752306001" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toast-msg"></span></div>
+
+<script>
+    document.getElementById('mobile-menu').addEventListener('click', function() {
+        document.getElementById('nav-links').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function(link) {
+        link.addEventListener('click', function() { document.getElementById('nav-links').classList.remove('active'); });
+    });
+
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.product-card');
+    var resultCount = document.getElementById('result-count');
+
+    filterBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var filter = btn.getAttribute('data-filter');
+            var count = 0;
+            cards.forEach(function(card) {
+                if (filter === 'all' || card.getAttribute('data-cat') === filter) { card.style.display = ''; count++; }
+                else { card.style.display = 'none'; }
+            });
+            if (filter !== 'all') { resultCount.textContent = 'Onyesha ' + count + ' kati ya 32 bidhaa'; resultCount.classList.add('visible'); }
+            else { resultCount.classList.remove('visible'); }
+        });
+    });
+
+    var searchTimeout;
+    document.getElementById('search-input').addEventListener('input', function(e) {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(function() {
+            var query = e.target.value.trim().toLowerCase();
+            var count = 0;
+            filterBtns.forEach(function(b) { b.classList.remove('active'); });
+            filterBtns[0].classList.add('active');
+            cards.forEach(function(card) {
+                if (card.textContent.toLowerCase().indexOf(query) !== -1) { card.style.display = ''; count++; }
+                else { card.style.display = 'none'; }
+            });
+            if (query) { resultCount.textContent = 'Onyesha ' + count + ' kati ya 32 bidhaa'; resultCount.classList.add('visible'); }
+            else { resultCount.classList.remove('visible'); }
+        }, 300);
+    });
+
+    function orderProduct(name) {
+        var msg = 'Habari Feneli Sanitarium! Nataka kuagiza:\n\n\u{1F4E6} *' + name + '*\n\nTafadhali nielekeze jinsi ya kupata. Asante!';
+        window.open('https://wa.me/255752306001?text=' + encodeURIComponent(msg), '_blank');
+        var t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = 'Inaelekeza kwa WhatsApp: ' + name;
+        t.classList.add('show');
+        setTimeout(function() { t.classList.remove('show'); }, 3000);
+    }
+
+    function animateCounter(el, target, suffix) {
+        var current = 0, step = target / 60;
+        var timer = setInterval(function() {
+            current += step;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = Math.floor(current).toLocaleString() + (suffix || '');
+        }, 25);
+    }
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                animateCounter(document.getElementById('stat-products'), 32, '+');
+                animateCounter(document.getElementById('stat-clients'), 5000000, '+');
+                animateCounter(document.getElementById('stat-natural'), 100, '%');
+                observer.disconnect();
+            }
+        });
+    }, { threshold: 0.3 });
+    observer.observe(document.querySelector('.stats-section'));
+</script>
+
+</body>
+</html>

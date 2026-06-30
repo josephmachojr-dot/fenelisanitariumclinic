@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feneli Sanitarium Clinic - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #004D40; --secondary: #00796B; --accent: #D32F2F; --gold: #FFD700;
+            --dark: #1a1a1a; --text: #333; --text-light: #666; --white: #fff; --gray: #f4f7f6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; color: var(--text); line-height: 1.6; background: var(--white); }
+        h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* ===== HEADER ===== */
+        header { background: var(--white); position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 90px; }
+        .logo-img { height: 60px; width: auto; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; font-size: 0.9rem; text-transform: uppercase; color: var(--text); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary); background: none; border: none; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(0,20,15,0.9), rgba(0,40,32,0.82)),
+                url('https://z-cdn-media.chatglm.cn/files/ca57a9c2-c655-44f3-a09e-c14d2e984db7.jpg?auth_key=1882124512-e29f3f8bb93d48a4aba765bb4ea802eb-0-9b723f672a5f291fbc9eb6651b9bdc02') no-repeat center center/cover;
+            display: flex; align-items: center; color: var(--white); padding-top: 90px;
+        }
+        .hero-content { max-width: 850px; padding: 0 8%; }
+        .hero-badge { display: inline-block; background: rgba(255,255,255,0.12); backdrop-filter: blur(5px); padding: 10px 25px; border-radius: 30px; font-size: 0.9rem; margin-bottom: 30px; border: 1px solid rgba(255,215,0,0.4); color: var(--gold); letter-spacing: 1px; }
+        .hero-badge i { margin-right: 8px; }
+        .hero-content h1 {
+            font-size: 6rem; line-height: 1; margin-bottom: 25px; border-left: 8px solid var(--gold);
+            padding-left: 30px; color: var(--gold);
+            text-shadow: 0 0 40px rgba(255,215,0,0.35), 3px 3px 15px rgba(0,0,0,0.6);
+            letter-spacing: 3px;
+        }
+        .hero-content p { font-size: 1.3rem; margin-bottom: 40px; font-weight: 300; opacity: 0.92; max-width: 600px; line-height: 1.7; }
+        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 10px; padding: 16px 38px; background: var(--accent);
+            color: var(--white); font-weight: 700; text-transform: uppercase; font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px; font-size: 0.95rem; border: 2px solid var(--accent); transition: 0.3s;
+        }
+        .btn-primary:hover { background: transparent; color: var(--accent); }
+        .btn-outline {
+            display: inline-flex; align-items: center; gap: 10px; padding: 16px 38px; background: transparent;
+            color: var(--white); font-weight: 700; text-transform: uppercase; font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px; font-size: 0.95rem; border: 2px solid var(--gold); transition: 0.3s;
+        }
+        .btn-outline:hover { background: var(--gold); color: var(--primary); }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar { background: var(--secondary); color: var(--white); padding: 40px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; text-align: center; }
+        .stat-box h3 { font-size: 2.5rem; color: var(--white); margin-bottom: 5px; }
+        .stat-box p { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
+
+        /* ===== FEATURES ===== */
+        .features-section { padding: 80px 0; background: var(--white); }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.2rem; margin-bottom: 10px; }
+        .section-header p { color: var(--text-light); max-width: 550px; margin: 0 auto; }
+        .section-header .line { width: 60px; height: 3px; background: var(--accent); margin: 15px auto 0; }
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .feature-box { text-align: center; padding: 45px 25px; border: 1px solid #eee; transition: 0.3s; border-radius: 4px; }
+        .feature-box:hover { box-shadow: 0 15px 30px rgba(0,0,0,0.08); border-bottom: 4px solid var(--secondary); transform: translateY(-5px); }
+        .feature-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--gray); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem; color: var(--secondary); transition: 0.3s; }
+        .feature-box:hover .feature-icon { background: var(--secondary); color: var(--white); }
+        .feature-box h3 { margin-bottom: 15px; font-size: 1.3rem; }
+        .feature-box p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* ===== ABOUT PREVIEW ===== */
+        .about-preview { padding: 80px 0; background: var(--gray); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { border-radius: 5px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15); position: relative; }
+        .about-image img { width: 100%; height: 400px; object-fit: cover; }
+        .about-image-badge { position: absolute; bottom: 20px; left: 20px; background: var(--accent); color: var(--white); padding: 12px 25px; font-family: 'Oswald', sans-serif; font-size: 1.1rem; letter-spacing: 1px; }
+        .about-text h2 { font-size: 2.2rem; margin-bottom: 20px; }
+        .about-text p { color: var(--text-light); margin-bottom: 20px; line-height: 1.8; }
+        .about-list { margin: 25px 0 30px; }
+        .about-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--text); }
+        .about-list li i { color: var(--secondary); font-size: 1.1rem; min-width: 20px; }
+
+        /* ===== PRODUCTS PREVIEW ===== */
+        .products-preview { padding: 80px 0; background: var(--white); }
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+        .product-mini { background: var(--white); border: 1px solid #eee; border-radius: 5px; overflow: hidden; transition: 0.3s; }
+        .product-mini:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.1); transform: translateY(-3px); }
+        .product-mini-img { height: 180px; overflow: hidden; background: #f5f5f5; display: flex; align-items: center; justify-content: center; }
+        .product-mini-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-mini:hover .product-mini-img img { transform: scale(1.1); }
+        .product-mini-body { padding: 15px; }
+        .product-mini-body h4 { font-size: 1rem; margin-bottom: 8px; color: var(--dark); }
+        .product-mini-body span { font-size: 0.75rem; color: var(--secondary); text-transform: uppercase; font-weight: 700; }
+        .view-all { text-align: center; margin-top: 40px; }
+        .btn-view-all {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 35px; background: var(--primary);
+            color: var(--white); font-family: 'Oswald', sans-serif; font-size: 1rem; letter-spacing: 1px;
+            text-transform: uppercase; border: 2px solid var(--primary); transition: 0.3s;
+        }
+        .btn-view-all:hover { background: transparent; color: var(--primary); }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section { padding: 80px 0; background: var(--primary); color: var(--white); }
+        .testimonials-section .section-header h2 { color: var(--white); }
+        .testimonials-section .section-header p { color: rgba(255,255,255,0.7); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .testimonial-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); border-radius: 5px; padding: 35px 25px; transition: 0.3s; position: relative; }
+        .testimonial-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-5px); }
+        .testimonial-card .quote-icon { font-size: 2.5rem; color: var(--gold); opacity: 0.5; margin-bottom: 15px; }
+        .testimonial-card p { font-size: 0.95rem; line-height: 1.8; margin-bottom: 25px; font-style: italic; opacity: 0.9; }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+        .author-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700; color: var(--white); }
+        .author-info h4 { font-size: 1rem; color: var(--white); margin-bottom: 3px; text-transform: none; letter-spacing: 0; font-family: 'Roboto', sans-serif; }
+        .author-info span { font-size: 0.8rem; color: var(--gold); }
+        .testimonial-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 15px; }
+
+        /* ===== CTA ===== */
+        .cta-section { padding: 80px 0; background: var(--gray); }
+        .cta-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .cta-text h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        .cta-text p { color: var(--text-light); margin-bottom: 25px; font-size: 1.05rem; }
+        .cta-image { border-radius: 5px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .cta-image img { width: 100%; height: 350px; object-fit: cover; }
+        .cta-features { display: flex; gap: 20px; margin-top: 25px; flex-wrap: wrap; }
+        .cta-feature { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text); }
+        .cta-feature i { color: var(--secondary); }
+
+        /* ===== FOOTER ===== */
+        footer { background: var(--dark); color: #888; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; border-bottom: 2px solid var(--secondary); display: inline-block; padding-bottom: 5px; font-size: 1.1rem; }
+        .footer-links li { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; }
+        .footer-links li i { color: var(--secondary); margin-top: 4px; min-width: 16px; }
+        .footer-links a:hover { color: var(--white); padding-left: 5px; }
+        .footer-col > p { line-height: 1.7; }
+        .social-links { display: flex; gap: 12px; margin-top: 15px; }
+        .social-links a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 1rem; transition: 0.3s; }
+        .social-links a:hover { background: var(--secondary); color: var(--white); transform: translateY(-2px); }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.85rem; color: #777; }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background: #25d366;
+            color: #FFF; border-radius: 50%; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000; display: flex; align-items: center; justify-content: center; animation: pulse-wa 2s infinite;
+        }
+        .whatsapp-float:hover { background: #128C7E; transform: scale(1.1); animation: none; }
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        /* ===== SCROLL TOP ===== */
+        .scroll-top {
+            position: fixed; width: 45px; height: 45px; bottom: 100px; right: 35px; background: var(--primary);
+            color: var(--white); border-radius: 50%; font-size: 1.1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 999; display: flex; align-items: center; justify-content: center; opacity: 0;
+            visibility: hidden; transition: 0.3s; cursor: pointer; border: none;
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { background: var(--accent); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .hero-content h1 { font-size: 5rem; }
+        }
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 4rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .cta-wrapper { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .hero-content { max-width: 100%; }
+            .nav-links { display: none; position: absolute; top: 90px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); gap: 0; }
+            .nav-links.active { display: flex; }
+            .nav-links li { border-bottom: 1px solid #f0f0f0; }
+            .nav-links a { display: block; padding: 12px 0; }
+            .menu-toggle { display: block; }
+            .features-grid { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .stat-box h3 { font-size: 1.8rem; }
+        }
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .hero-content h1 { font-size: 2.2rem; letter-spacing: 1px; border-left-width: 5px; padding-left: 18px; }
+            .hero-buttons { flex-direction: column; }
+            .hero-buttons a { text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Feneli Sanitarium Clinic Logo" class="logo-img">
+            </a>
+            <button class="menu-toggle" id="mobile-menu" aria-label="Fungua menyu"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="product.html">Product</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-leaf"></i> Tiba Asili ya Kisayansi</div>
+            <h1>Feneli Sanitarium Clinic</h1>
+            <p>Sisi Tunatibu, Mungu Anaponya. Tiba za mimea asili zilizoidhinishwa na yenye ufanisi mkubwa kwa afya yako.</p>
+            <div class="hero-buttons">
+                <a href="product.html" class="btn-primary"><i class="fas fa-pills"></i> Bidhaa Zetu</a>
+                <a href="https://wa.me/255752306001" class="btn-outline" target="_blank"><i class="fab fa-whatsapp"></i> Wasiliana Nasi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS BAR ===== -->
+    <section class="stats-bar">
+        <div class="container stats-grid">
+            <div class="stat-box"><h3 id="stat-products">0</h3><p>Aina za Bidhaa</p></div>
+            <div class="stat-box"><h3 id="stat-clients">0</h3><p>Wateja Walionufaika</p></div>
+            <div class="stat-box"><h3>35+</h3><p>Miaka ya Uzoefu</p></div>
+            <div class="stat-box"><h3>24/7</h3><p>Uwasilishaji</p></div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Kwa Nini Kutuchagua</h2>
+                <p>Tunajivunia kutoa huduma bora za afya kwa kutumia mchanganyiko wa tiba za asili na kisayansi.</p>
+                <div class="line"></div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>Wataalamu Wenye Uzoefu</h3>
+                    <p>Daktari na wauguzi wenye uzoefu wa zaidi ya miaka 10 katika tiba za asili na kisayansi.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Mimea 100% Asili</h3>
+                    <p>Bidhaa zote zimetengenezwa kwa mimea asili bila kemikali hatari za kuathiri afya yako.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+                    <h3>Uwasilishaji Haraka</h3>
+                    <p>Tunawasilisha bidhaa kwako popote pale Tanzania ndani ya muda mfupi kwa usalama.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Zimeidhinishwa</h3>
+                    <p>Bidhaa zetu zimeidhinishwa na mamlaka za afya na zimepimwa kwa usalama kamili.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3>Ushauri wa Bure</h3>
+                    <p>Pata ushauri wa bure kuhusu afya yako kupitia simu au kwa kujitokeza kliniki.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Msaada Wakati Wote</h3>
+                    <p>Timu yetu iko tayari kukuongea na kukusaidia kupitia WhatsApp siku nzima.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT PREVIEW ===== -->
+    <section class="about-preview">
+        <div class="container about-grid">
+            <div class="about-image">
+                <img src="wagonjwa.png" alt="Feneli Sanitarium Clinic">
+                <div class="about-image-badge">Tiba Asili</div>
+            </div>
+            <div class="about-text">
+                <h2>Kuhusu Feneli Sanitarium</h2>
+                <p>Feneli Sanitarium Clinic ni kituo cha tiba cha kipekee kinachojumuisha busara za tiba za kienyeji na uhandisi wa kisayansi. Tumejikita katika kugundua, kutengeneza na kusambaza dawa za mimea asili zinazolinda afya ya jamii.</p>
+                <p>Kliniki yetu iko Babati, Mkoa wa Manyara, na imesaidia wateja zaidi ya milioni 5 kupata afya bora tangu ilipoanzishwa.</p>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle"></i> Dawa za kutibu magonjwa mbalimbali</li>
+                    <li><i class="fas fa-check-circle"></i> Mimea asili 100% bila kemikali</li>
+                    <li><i class="fas fa-check-circle"></i> Wateja kutoka mikoa yote Tanzania</li>
+                    <li><i class="fas fa-check-circle"></i> Ushauri wa bure kwa kila mteja</li>
+                </ul>
+                <a href="about.html" class="btn-primary"><i class="fas fa-arrow-right"></i> Soma Zaidi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCTS PREVIEW ===== -->
+    <section class="products-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bidhaa Zetu Mashuhuri</h2>
+                <p>Hapa kuna baadhi ya bidhaa zetu zinazotumika sana na kupendezwa na wateja wetu.</p>
+                <div class="line"></div>
+            </div>
+            <div class="products-grid">
+                <div class="product-mini">
+                    <div class="product-mini-img">
+                        <img src="maisha.jpg" alt="Dawa ya Mito">
+                    </div>
+                    <div class="product-mini-body">
+                        <span>Tiba Asili</span>
+                        <h4>maisha</h4>
+                    </div>
+                </div>
+                <div class="product-mini">
+                    <div class="product-mini-img">
+                        <img src="sukari.jpg" alt="Tonic ya Nguvu">
+                    </div>
+                    <div class="product-mini-body">
+                        <span>TIBA ASILI</span>
+                        <h4>sukari</h4>
+                    </div>
+                </div>
+                <div class="product-mini">
+                    <div class="product-mini-img">
+                        <img src="canser.jpg" alt="Dawa ya Figga">
+                    </div>
+                    <div class="product-mini-body">
+                        <span>Tiba Asili</span>
+                        <h4>cancer</h4>
+                    </div>
+                </div>
+                <div class="product-mini">
+                    <div class="product-mini-img">
+                        <img src="Screenshot 2026-06-18 114039.png" alt="Syrup ya Kikohozi">
+                    </div>
+                    <div class="product-mini-body">
+                        <span>TIBA ASILI</span>
+                        <h4>tracking</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="product.html" class="btn-view-all"><i class="fas fa-th-large"></i> Tazama Bidhaa Zote (32)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Wateja Wanasema Nini</h2>
+                <p>Maoni ya wateja walionufaika na bidhaa zetu za tiba za asili.</p>
+                <div class="line" style="background: var(--gold);"></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Dawa ya Mito imenisaidia sana. Sukari yangu ilikuwa juu sana, lakini baada ya kutumia dawa hii kwa wiki nne, daktari alishangaa kuona matokeo mazuri. Asante Feneli!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info"><h4>Mama Janeth</h4><span>Dodoma - Dawa ya Mito</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Nilikuwa na figga kubwa sana na nilikuwa nikishangwa na upasuaji. Mpendwa wangu aliniletea dawa ya Feneli, nikaitumia miezi 3, figga ilipungua sana. Nashukuru Mungu!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AR</div>
+                        <div class="author-info"><h4>Bi. Asha Ramadhani</h4><span>Mwanza - Dawa ya Figga</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p>"Mafuta ya Mifupa yamenisaidia kupunguza maumivu ya magoti niliyokuwa nayo miaka mitatu. Sasa ninaweza kutembea bila shida. Dawa hii ni halisi na salama."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">BK</div>
+                        <div class="author-info"><h4>Bw. Bakari Kimaro</h4><span>Arusha - Mafuta ya Mifupa</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Mtoto wangu hakuwa na hamu ya kula, alikuwa dhaifu sana. Dawa ya Lishe kwa Watoto ilimbadilisha kabisa. Sasa anakula vizuri na ameongeza uzito. Nashukuru!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">FM</div>
+                        <div class="author-info"><h4>Mama Fatma</h4><span>Dar es Salaam - Lishe kwa Watoto</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Kikohozi changu kiliwani miaka 2, nikijaribu dawa nyingi bila mafanikio. Syrup ya Feneli ikanisaidia ndani ya wiki 2 tu. Sasa nina usingizi mzuri na hachoki."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">GM</div>
+                        <div class="author-info"><h4>Bw. George Mtungi</h4><span>Mbeya - Syrup ya Kikohozi</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Nilikuwa na msongo wa mawazo na usingizi mbaya kwa muda mrefu. Dawa ya Nerves iliniponya kabisa. Sasa nina usingizi mzuri na nina amani ya moyo. Feneli ni suluhisho!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SN</div>
+                        <div class="author-info"><h4>Bw. Saidi Ngowe</h4><span>Tanga - Dawa ya Nerves</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-section">
+        <div class="container cta-wrapper">
+            <div class="cta-text">
+                <h2>Pata Tiba Sasa</h2>
+                <p>Usikalie na tatizo lako la afya. Wasiliana nasi leo kupitia WhatsApp au piga simu uweze kupata ushauri wa bure na kuagiza bidhaa.</p>
+                <a href="https://wa.me/255752306001" class="btn-primary" target="_blank" style="background: var(--accent); border-color: var(--accent);"><i class="fab fa-whatsapp"></i> Piga Simu Sasa</a>
+                <div class="cta-features">
+                    <div class="cta-feature"><i class="fas fa-check-circle"></i> Ushauri wa bure</div>
+                    <div class="cta-feature"><i class="fas fa-check-circle"></i> Uwasilishaji haraka</div>
+                    <div class="cta-feature"><i class="fas fa-check-circle"></i> Dawa salama 100%</div>
+                </div>
+            </div>
+            <div class="cta-image">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" alt="Pata Tiba">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Feneli Sanitarium</h4>
+                    <p>Kliniki inayojali afya yako kwa kutumia tiba za asili na kisayansi. Tunaamini kuwa afya nzuri inatokana na mimea asili.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Viungo vya Haraka</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Nyumbani</a></li>
+                        <li><a href="about.html">Kuhusu Sisi</a></li>
+                        <li><a href="product.html">Bidhaa</a></li>
+                        <li><a href="services.html">Huduma</a></li>
+                        <li><a href="blog.html">Blogu</a></li>
+                        <li><a href="contact.html">Wasiliana Nasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Mawasiliano</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> SLP 62, Babati Manyara.</li>
+                        <li><i class="fas fa-phone"></i> 0752306001 | 0657614272</li>
+                        <li><i class="fas fa-envelope"></i> simonikulubi@gmail.com</li>
+                        <li><i class="fab fa-whatsapp"></i> WhatsApp: 0752306001</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2025 Feneli Sanitarium Clinic. Haki Zote Zimehifadhiwa.</div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/255752306001" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scroll-top" aria-label="Rudi juu"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        // Mobile Menu
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                document.getElementById('nav-links').classList.remove('active');
+            });
+        });
+
+        // Scroll to Top
+        window.addEventListener('scroll', function() {
+            var btn = document.getElementById('scroll-top');
+            if (window.scrollY > 500) { btn.classList.add('visible'); }
+            else { btn.classList.remove('visible'); }
+        });
+        document.getElementById('scroll-top').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Animated Stats
+        function animateCounter(el, target, suffix) {
+            suffix = suffix || '';
+            var current = 0, step = target / 60;
+            var timer = setInterval(function() {
+                current += step;
+                if (current >= target) { current = target; clearInterval(timer); }
+                el.textContent = Math.floor(current).toLocaleString() + suffix;
+            }, 25);
+        }
+        var statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('stat-products'), 32, '+');
+                    animateCounter(document.getElementById('stat-clients'), 5000000, '+');
+                    statsObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.3 });
+        statsObserver.observe(document.querySelector('.stats-bar'));
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huduma - Feneli Sanitarium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #004D40; /* Dark Teal */
+            --secondary-color: #00796B;
+            --accent-color: #D32F2F; /* Red */
+            --gold-color: #FFD700;
+            --white: #ffffff;
+            --gray-light: #f4f7f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; color: #1a1a1a; line-height: 1.6; background-color: var(--white); }
+        h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--primary-color); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { max-width: 100%; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- HEADER --- */
+        header { background-color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 90px; }
+        .logo-area { display: flex; align-items: center; gap: 10px; }
+        .logo-img { height: 60px; width: auto; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; font-size: 0.9rem; text-transform: uppercase; color: var(--dark-text); position: relative; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--primary-color); }
+
+        /* --- PAGE BANNER --- */
+        .page-banner {
+            background: linear-gradient(rgba(0, 77, 64, 0.9), rgba(0, 77, 64, 0.8)), url('https://picsum.photos/seed/medicalservice/1920/600.jpg') no-repeat center center/cover;
+            padding: 140px 0 80px; 
+            text-align: center;
+            color: var(--white);
+        }
+        .page-banner h1 { font-size: 3rem; margin-bottom: 10px; color: var(--white); }
+
+        /* --- SERVICES GRID --- */
+        .services-wrapper { padding: 80px 0; background-color: var(--gray-light); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 Columns exactly */
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 50px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+            border-bottom: 5px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-bottom-color: var(--accent-color);
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(0, 77, 64, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            color: var(--primary-color);
+            font-size: 2rem;
+            transition: 0.3s;
+        }
+
+        .service-card:hover .icon-circle {
+            background-color: var(--accent-color);
+            color: var(--white);
+            transform: rotateY(360deg);
+        }
+
+        .service-card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+        .service-card p { margin-bottom: 25px; font-size: 1rem; color: #555; }
+        
+        /* Highlighting "Bure" */
+        .badge-free {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .btn-service {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-radius: 30px;
+            transition: 0.3s;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-service:hover { 
+            background-color: var(--accent-color); 
+            color: var(--white);
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* --- FOOTER --- */
+        footer { background-color: #1a1a1a; color: #888; padding: 60px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; border-bottom: 2px solid var(--secondary-color); display: inline-block; padding-bottom: 10px; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--white); padding-left: 5px; }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; color: #aaa; }
+
+        /* --- WHATSAPP --- */
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background-color: #25d366; color: #FFF; border-radius: 50%; text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .whatsapp-float:hover { background-color: #128C7E; transform: scale(1.1); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .services-grid { grid-template-columns: 1fr; } /* Stack on mobile */
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 90px; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .page-banner h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="logo.png" alt="Feneli Sanitarium Clinic Logo" class="logo-img">
+            </div>
+            <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="product.html">Product</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Huduma Zetu</h1>
+            <p>Tunakupa huduma tatu kuu za kipekee kwa ajili ya afya yako</p>
+        </div>
+    </section>
+
+    <!-- SERVICES GRID -->
+    <section class="services-wrapper">
+        <div class="container">
+            <div class="services-grid">
+                
+                <!-- Service 1: Vipimo (Weka Ratiba) -->
+                <div class="service-card">
+                    <div class="icon-circle">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Vipimo vya Mwili Mzima</h3>
+                    <p>Tunatoa vipimo kwa ajili ya kutambua magonjwa mapema. Tunachunguza damu, presha, sukari na vyombo vya mwili wote kwa kutumia vifaa vya kisasa.</p>
+                    
+                    <!-- Updated Button: Opens WhatsApp with specific message -->
+                    <a href="https://wa.me/255752306001?text=Hello,%20nataka%20kuweka%20ratiba%20ya%20vipimo%20ya%20mwili%20mzima." target="_blank" class="btn-service">Weka Ratiba</a>
+                </div>
+
+                <!-- Service 2: Mazoezi (Jiunge Sasa) -->
+              <div class="service-card">
+                <div class="icon-circle">
+                        <i class="fas fa-dumbbell"></i>
+                  </div>
+                    <h3>Mazoezi ya Tiba</h3>
+                  <p>Kwakutumia vifaa vya kisasa na kozi waliofundishwa vizuri.</p>
+                    
+                  <!-- Updated Button: Opens WhatsApp with specific message -->
+                  <a href="https://wa.me/255752306001?text=Hello,%20nataka%20kujiunga%20na%20mazoezi%20ya%20timu%20ya%20Feneli." target="_blank" class="btn-service">Jiunge Sasa</a>
+                </div>
+
+                <!-- Service 3: Ushauri (Pata Ushauri) -->
+                <div class="service-card">
+                    <span class="badge-free">HUDUMA HII NI BURE</span>
+                    <div class="icon-circle">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Ushauri wa Afya</h3>
+                    <p>Tunatoa ushauri kitaalamu kwa wagonjwa wote kuhusu lishe, maisha na jinsi ya kuepuka magonjwa. Huduma hii ni ya bure kabisa.</p>
+                    
+                    <!-- Updated Button: Opens WhatsApp with specific message -->
+                    <a href="https://wa.me/255752306001?text=Hello,%20nataka%20pata%20ushauri%20wa%20afya%20bure." target="_blank" class="btn-service">Pata Ushauri</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>mawasiliano</h4>
+                    <ul class="footer-links">
+                      <li><i class="fas fa-map-marker-alt"></i> SLP 62, Babati Manyara.</li>
+                        <li><i class="fas fa-phone"></i> 0752306001 | 0657614272</li>
+                        <li><i class="fas fa-envelope"></i> simonikulubi@gmail.com</li>
+                  </ul>
+              </div>
+                <div class="footer-col">
+                    <h4>kurasa&nbsp;</h4>
+                    <ul class="footer-links">
+                      <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                  </ul>
+              </div>
+                <div class="footer-col">
+                    <h4>Feneli Sanitarium clinic</h4>
+                    <p>Kliniki inayojali afya yako na inahakikisha upona haraka kwa bei nafuu.</p>
+              </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Feneli Sanitarium Clinic. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON (Floating) -->
+    <a href="https://wa.me/255752306001" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-links').classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
